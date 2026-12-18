@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>العمرة خطوة بخطوة</title>
+<meta name="description" content="محاكي مناسك العمرة خطوة بخطوة: إحرام، طواف بعدّاد سبعة أشواط، ركعتان، سعي، حلق. مع شرح رسمي بالصوت والصورة ومصدر كل خطوة." />
+<meta name="theme-color" content="#faf7f2" />
+<link rel="manifest" href="app.webmanifest" />
+<link rel="apple-touch-icon" href="app-icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="العمرة" />
+<style>
+  :root{
+    --page:#faf7f2; --card:#fff; --ink:#2b2320; --ink2:#6b625c; --hair:#e5ddd2;
+    --accent:#7a2f2f; --green:#2f6b45; --gold:#c9a227;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--page);color:var(--ink)}
+  body{font-family:"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.2px}
+  .sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+  .intro{font-size:15px;color:var(--ink2);margin:0 0 22px}
+  .trial-badge{display:inline-block;margin:0 0 10px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(201,162,39,.16);color:#7a5c1e;border:1px solid rgba(201,162,39,.45)}
+  .trial-note{font-size:13px;color:var(--ink2);margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.03);border:1px solid var(--hair)}
+  .section-label{font-size:13px;color:var(--ink2);margin:26px 0 10px;font-weight:600}
+  .modes{display:flex;gap:8px;margin-bottom:16px}
+  .mode{flex:1;font:inherit;font-size:14px;cursor:pointer;padding:12px 10px;border-radius:12px;border:1px solid var(--hair);background:transparent;color:var(--ink2)}
+  .mode.is-on{background:var(--ink);color:var(--page);border-color:var(--ink)}
+  .progress-top{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-bottom:6px}
+  .bar{height:8px;border-radius:999px;background:var(--hair);overflow:hidden;margin-bottom:16px}
+  .bar-fill{height:100%;background:var(--ink);transition:width .25s ease}
+  .step{border:1px solid var(--hair);border-radius:16px;padding:16px;background:var(--card)}
+  .step h2{font-size:20px;margin:0 0 12px}
+  .diagram{margin:0 0 12px}
+  .diagram svg{width:100%;height:auto;display:block}
+  ol{padding-inline-start:20px;margin:0}
+  ol li{margin:0 0 12px;font-size:15px}
+  .src{font-size:12px;color:var(--ink2);margin:10px 0 0}
+  .counter{margin-top:16px;padding:16px;border-radius:14px;background:rgba(0,0,0,.035);text-align:center}
+  .counter-num{font-size:22px;font-weight:700}
+  .pips{display:flex;gap:6px;justify-content:center;margin:12px 0 6px}
+  .pip{width:22px;height:8px;border-radius:999px;background:var(--hair)}
+  .pip.is-on{background:var(--ink)}
+  .counter-hint{font-size:13px;color:var(--ink2);margin:6px 0 14px}
+  .row-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .nav{display:flex;gap:10px;margin-top:16px}
+  button.btn{font:inherit;font-size:15px;cursor:pointer;padding:12px 18px;border-radius:12px;border:1px solid var(--hair);background:transparent;color:var(--ink);min-height:46px}
+  button.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  button.btn:disabled{opacity:.4;cursor:default}
+  .nav .btn{flex:1}
+  .done{margin-top:16px;padding:16px;border-radius:14px;border:1px solid var(--hair);background:rgba(47,107,69,.08)}
+  .done p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+  .vcard{padding-top:16px;border-top:1px solid var(--hair);margin-top:16px}
+  .thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;text-decoration:none}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.94}
+  .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .vmeta{margin-top:10px}
+  .vmeta strong{display:block;font-size:15px}
+  .vmeta p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+  .watch{display:inline-block;margin-top:10px;text-decoration:none;background:var(--accent);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px}
+  .note{font-size:12px;color:var(--ink2);margin:12px 0 0}
+  .rows{margin:0;padding:0;list-style:none}
+  .rows li{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--hair)}
+  .rows li:first-child{border-top:0}
+  .num{flex:0 0 24px;height:24px;border-radius:999px;background:var(--hair);display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:3px}
+  .rows strong{display:block;font-size:15px}
+  .rows span{font-size:13px;color:var(--ink2)}
+  .callout{border:1px solid var(--hair);border-radius:14px;padding:14px 16px;margin-top:20px;font-size:14px;color:var(--ink2)}
+  .callout.warn{background:rgba(201,162,39,.10)}
+  .callout strong{display:block;color:var(--ink);margin-bottom:4px}
+  footer{margin-top:26px;font-size:12px;color:var(--ink2);text-align:center}
+  @media (prefers-color-scheme: dark){
+    :root{--page:#151312;--card:#1d1a18;--ink:#f2ece4;--ink2:#a89f96;--hair:#332d29}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="trial-badge">نسخة تجريبية — المحتوى تحت المراجعة الشرعية</p>
+    <h1>العمرة خطوة بخطوة</h1>
+    <p class="sub">محاكي المناسك + شرح رسمي</p>
+    <p class="intro">امشي مع الخطوات اللي هتعملها فعلًا: إحرام، طواف بعدّاد سبعة أشواط، ركعتان، سعي بعدّاد، حلق. وكل خطوة مكتوب مصدرها.</p>
+    <p class="trial-note">دي نسخة تجريبية للمراجعة. المحتوى لسه محتاج مراجعة شيخ قبل الإصدار العام.</p>
+  </header>
+
+  <p class="section-label">اختار</p>
+  <div class="modes">
+    <button type="button" class="mode is-on" id="tab-sim">محاكي: امشي خطوة خطوة</button>
+    <button type="button" class="mode" id="tab-video">فيديو: شرح رسمي</button>
+  </div>
+
+  <section id="sim"></section>
+  <section id="video" hidden></section>
+
+  <p class="section-label">قبل ما تروح</p>
+  <ul class="rows" id="tips"></ul>
+
+  <div class="callout warn">
+    <strong>المحتوى محتاج مراجعة شرعية</strong>
+    النصوص هنا منقولة من نسك وموقع ابن باز، ومكتوب مصدر كل خطوة. قبل أي نشر عام لازم مراجعة شيخ للصياغة والأدعية وأحكام المحظورات.
+  </div>
+
+  <p class="section-label">المصادر</p>
+  <ul class="rows" id="sources"></ul>
+
+  <footer>نسخة تجريبية — المحتوى محتاج مراجعة شرعية قبل الإصدار العام. التطبيق أداة استرشادية، مش بديل عن سؤال أهل العلم ولا عن تعليمات المنظمين في الحرم.</footer>
+</div>
+
+<script>
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ar = (n) => String(n).split('').map((d) => AR[Number(d)] ?? d).join('');
+
+const STEPS = [
+  {
+    title: 'الإحرام', sub: 'قبل الميقات وعنده',
+    lines: [
+      'اغتسل وتنظّف قبل الميقات. الرجل يلبس إزارًا ورداءً أبيضين، والمرأة تلبس ملابسها الساترة المعتادة.',
+      'عند الميقات أو محاذاته: انوِ العمرة بقلبك وقُل «لبيك عمرة».',
+      'لبِّ: «لبيك اللهم لبيك، لبيك لا شريك لك لبيك، إن الحمد والنعمة لك والملك، لا شريك لك».',
+      'من لحظة الإحرام: اجتنب محظورات الإحرام (الحلق، التقصير، الطيب، الجماع ومقدماته، قتل الصيد، عقد النكاح).'
+    ],
+    source: 'نسك، صفة العمرة من الإحرام إلى التحلل + ابن باز، فتوى ٧٨٨٨٠'
+  },
+  {
+    title: 'دخول المسجد الحرام', sub: 'ثم اتجه للمطاف',
+    lines: [
+      'قدّم رجلك اليمنى عند الدخول وقُل دعاء دخول المسجد.',
+      'امشِ في المسار المخصص للمعتمرين لحد ما توصل المطاف.',
+      'قبل ما تدخل المطاف: اتأكد إنك عارف اتجاه الطواف (الكعبة على يسارك).'
+    ],
+    source: 'نسك، صفة العمرة من الإحرام إلى التحلل'
+  },
+  {
+    title: 'الطواف', sub: 'سبعة أشواط حول الكعبة',
+    counter: { max: 7, unit: 'شوط', plural: 'أشواط', hint: 'كل شوط يبدأ عند الحجر الأسود وينتهي عنده' },
+    diagram: 'tawaf',
+    lines: [
+      'ابدأ من محاذاة الحجر الأسود، والكعبة على يسارك.',
+      'عند محاذاة الحجر الأسود في بداية كل شوط: قُل «الله أكبر». فإن تيسّر استلمه وقبّله، وفي الزحام أشر إليه بيدك وكبّر.',
+      'بين الركن اليماني والحجر الأسود: ﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾.',
+      'للرجل: الاضطباع (وسط الرداء تحت الإبط الأيمن وطرفيه على الكتف الأيسر)، والرمل في الأشواط الثلاثة الأولى.',
+      'امشِ من خارج الحِجر، لأن الحِجر من البيت.'
+    ],
+    source: 'نسك + ابن باز، صفة العمرة'
+  },
+  {
+    title: 'ركعتان بعد الطواف', sub: 'خلف مقام إبراهيم أو في أي مكان',
+    lines: [
+      'بعد الشوط السابع: أعد رداءك على كتفيك.',
+      'صلِّ ركعتين خلف مقام إبراهيم إن أمكن، وإلا في أي مكان في المسجد.',
+      'يقرأ في الأولى سورة «الكافرون» وفي الثانية «الإخلاص».'
+    ],
+    source: 'ابن باز، صفة العمرة'
+  },
+  {
+    title: 'السعي', sub: 'سبعة أشواط بين الصفا والمروة',
+    counter: { max: 7, unit: 'شوط', plural: 'أشواط', hint: 'من الصفا للمروة شوط، ومن المروة للصفا شوط' },
+    diagram: 'sai',
+    lines: [
+      'اذهب إلى الصفا واقرأ: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ﴾، وقُل «نبدأ بما بدأ الله به».',
+      'على الصفا: استقبل الكعبة، واحمد الله وكبّره وهلّله وادعُ بما تيسّر. وتفعل مثل ذلك على المروة.',
+      'الشوط الأول من الصفا إلى المروة، والثاني من المروة إلى الصفا، حتى تنتهي عند المروة في الشوط السابع.',
+      'بين العلامتين الخضراوين: يُسرع الرجل بقدر استطاعته، والمرأة تمشي مشيها المعتاد.'
+    ],
+    source: 'نسك + ابن باز، صفة العمرة'
+  },
+  {
+    title: 'الحلق أو التقصير', sub: 'التحلل وتمام العمرة',
+    lines: [
+      'الرجل يحلق شعره أو يقصّره، والحلق أفضل، ويشمل جميع الرأس.',
+      'المرأة تقصّ من أطراف شعرها قدر أنملة (بمقدار طرف الإصبع).',
+      'بهذا تمّت العمرة، وتتحلل من إحرامك، ويحلّ لك ما كان محظورًا.'
+    ],
+    source: 'نسك، صفة العمرة من الإحرام إلى التحلل'
+  }
+];
+
+const VIDEOS = [
+  { id: 'g_SoN1obe40', title: 'جاي للعمرة؟ كيف تؤدي العمرة خطوة بخطوة', by: 'وزارة الحج والعمرة',
+    note: 'شرح رسمي مختصر لخطوات العمرة من الوزارة.' },
+  { id: 'IUjFKJGa9Jw', title: 'فيلم تعليمي: صفة العمرة من النية إلى تمامها', by: 'الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي',
+    note: 'فيلم تعليمي أطول، بالتفصيل من النية لحد تمام العمرة.' }
+];
+
+const TIPS = [
+  ['اتبع اللوحات والتعليمات', 'أعداد المعتمرين بتختلف على مدار اليوم. التزم بالمسارات المحددة عند دخول المطاف والمسعى والخروج منهما، ومتوقفش في الممرات.'],
+  ['في الزحام', 'سيب مسافة كافية للي جنبك، وحافظ على الممرات مفتوحة. لو مع مجموعة، اتفقوا مقدمًا على مكان للقاء لو تفرقتم.'],
+  ['محتاج مساعدة', 'فيه عربات يدوية وكهربائية وخدمات لكبار السن وأصحاب الاحتياجات، وبتتحجز من تطبيق نسك.']
+];
+
+const SOURCES = [
+  ['نسك، صفة العمرة من الإحرام إلى التحلل', 'المنصة الرسمية لوزارة الحج والعمرة: nusuk.sa/coming-for-umrah/how-to-perform-umrah'],
+  ['ابن باز، صفة العمرة', 'al-fatawa.com، فتوى رقم ٧٨٨٨٠'],
+  ['فيديو وزارة الحج والعمرة', '«جاي للعمرة؟ كيف تؤدي العمرة خطوة بخطوة» — youtube.com/watch?v=g_SoN1obe40'],
+  ['فيديو الهيئة العامة للعناية بشؤون المسجد الحرام', '«فيلم تعليمي صفة العمرة من النية إلى تمامها» — youtube.com/watch?v=IUjFKJGa9Jw']
+];
+
+function diagram(kind) {
+  if (kind === 'tawaf') {
+    return '<div class="diagram"><svg viewBox="0 0 320 220" role="img" aria-label="مخطط الطواف حول الكعبة">'
+      + '<rect x="0" y="0" width="320" height="220" rx="12" fill="#f5f1ea"/>'
+      + '<rect x="128" y="82" width="64" height="56" rx="4" fill="#1b1b1b"/>'
+      + '<rect x="128" y="96" width="64" height="10" fill="#c9a227"/>'
+      + '<circle cx="192" cy="82" r="4" fill="#c9a227"/>'
+      + '<path d="M192 60 a48 48 0 1 0 48 48" fill="none" stroke="#7a5c1e" stroke-width="2.5" stroke-dasharray="6 5"/>'
+      + '<polygon points="240,108 234,98 246,98" fill="#7a5c1e"/>'
+      + '<text x="196" y="52" font-size="11" fill="#4a3a1a" text-anchor="middle">الحجر الأسود</text>'
+      + '<text x="160" y="150" font-size="11" fill="#2b2b2b" text-anchor="middle">الكعبة</text>'
+      + '<text x="160" y="205" font-size="11" fill="#4a3a1a" text-anchor="middle">اتجاه الطواف: الكعبة على يسارك</text>'
+      + '</svg></div>';
+  }
+  return '<div class="diagram"><svg viewBox="0 0 320 220" role="img" aria-label="مخطط السعي بين الصفا والمروة">'
+    + '<rect x="0" y="0" width="320" height="220" rx="12" fill="#f5f1ea"/>'
+    + '<circle cx="86" cy="110" r="18" fill="#2f6b45"/>'
+    + '<text x="86" y="115" font-size="11" fill="#fff" text-anchor="middle">الصفا</text>'
+    + '<circle cx="234" cy="110" r="18" fill="#2f6b45"/>'
+    + '<text x="234" y="115" font-size="11" fill="#fff" text-anchor="middle">المروة</text>'
+    + '<line x1="108" y1="110" x2="212" y2="110" stroke="#7a5c1e" stroke-width="2.5" stroke-dasharray="6 5"/>'
+    + '<polygon points="212,110 202,104 202,116" fill="#7a5c1e"/>'
+    + '<rect x="148" y="96" width="24" height="8" rx="3" fill="#2f6b45" opacity="0.55"/>'
+    + '<text x="160" y="160" font-size="11" fill="#4a3a1a" text-anchor="middle">العلمين الأخضرين: يُسرع الرجل بينهما</text>'
+    + '<text x="160" y="190" font-size="11" fill="#4a3a1a" text-anchor="middle">٧ أشواط: الصفا ← المروة ← الصفا</text>'
+    + '</svg></div>';
+}
+
+const state = { i: 0, laps: {}, mode: 'sim' };
+const simEl = document.getElementById('sim');
+const videoEl = document.getElementById('video');
+
+function renderSim() {
+  const i = state.i;
+  const step = STEPS[i];
+  const done = step.counter ? (state.laps[i] || 0) : 0;
+  const reached = !step.counter || done >= step.counter.max;
+  const finished = i === STEPS.length - 1 && reached;
+  const pct = ((i + (reached ? 1 : 0)) / STEPS.length) * 100;
+
+  let html = '<div class="progress-top"><span>الخطوة ' + ar(i + 1) + ' من ' + ar(STEPS.length) + '</span><span>' + step.sub + '</span></div>'
+    + '<div class="bar"><div class="bar-fill" style="width:' + pct + '%"></div></div>'
+    + '<div class="step"><h2>' + step.title + '</h2>'
+    + (step.diagram ? diagram(step.diagram) : '')
+    + '<ol>' + step.lines.map((l) => '<li>' + l + '</li>').join('') + '</ol>'
+    + '<p class="src">المصدر: ' + step.source + '</p>';
+
+  if (step.counter) {
+    const pips = Array.from({ length: step.counter.max }, (_, k) => '<span class="pip' + (k < done ? ' is-on' : '') + '"></span>').join('');
+    html += '<div class="counter">'
+      + '<div class="counter-num">خلصت ' + ar(done) + ' من ' + ar(step.counter.max) + ' ' + step.counter.plural + '</div>'
+      + '<div class="pips">' + pips + '</div>'
+      + '<div class="counter-hint">' + step.counter.hint + '</div>'
+      + '<div class="row-actions">'
+      + '<button type="button" class="btn primary" id="bump"' + (done >= step.counter.max ? ' disabled' : '') + '>'
+      + (done >= step.counter.max ? 'خلصت الأشواط السبعة' : 'سجّل ' + step.counter.unit + ' ' + ar(done + 1)) + '</button>'
+      + '<button type="button" class="btn" id="reset">تصفير</button>'
+      + '</div></div>';
+  }
+
+  html += '<div class="nav">'
+    + '<button type="button" class="btn" id="prev"' + (i === 0 ? ' disabled' : '') + '>السابق</button>'
+    + '<button type="button" class="btn primary" id="next"' + (i === STEPS.length - 1 || !reached ? ' disabled' : '') + '>'
+    + (reached ? 'الخطوة اللي بعدها' : 'كمّل الأشواط الأول') + '</button>'
+    + '</div></div>';
+
+  if (finished) {
+    html += '<div class="done"><strong>تمّت عمرتك إن شاء الله.</strong>'
+      + '<p>راجع اللي عملته: إحرام وتلبية، طواف سبعة أشواط، ركعتان، سعي سبعة أشواط، حلق أو تقصير.</p></div>';
+  }
+  simEl.innerHTML = html;
+
+  const bump = document.getElementById('bump');
+  if (bump) bump.onclick = () => {
+    const cur = state.laps[i] || 0;
+    if (cur < step.counter.max) state.laps[i] = cur + 1;
+    renderSim();
+  };
+  const reset = document.getElementById('reset');
+  if (reset) reset.onclick = () => { state.laps[i] = 0; renderSim(); };
+  document.getElementById('prev').onclick = () => { if (state.i > 0) { state.i--; renderSim(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+  document.getElementById('next').onclick = () => { if (state.i < STEPS.length - 1) { state.i++; renderSim(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+}
+
+function renderVideo() {
+  videoEl.innerHTML = VIDEOS.map((v) =>
+    '<div class="vcard">'
+    + '<a class="thumb" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noreferrer">'
+    + '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + v.title + '" loading="lazy"/>'
+    + '<span class="play" aria-hidden="true">▶</span></a>'
+    + '<div class="vmeta"><strong>' + v.title + '</strong><p>' + v.note + '</p>'
+    + '<p>المصدر: ' + v.by + '</p>'
+    + '<a class="watch" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noreferrer">اتفرج عليه على يوتيوب</a></div>'
+    + '</div>'
+  ).join('') + '<p class="note">الفيديوهات دي من القنوات الرسمية وبتتفرج عليها من عندهم مع ذكر المصدر، مفيش نسخ ولا رفع تاني.</p>'
+    + '<p class="note">فيديوهات السلسلة اللي بنعملها (الإحرام، الطواف، السعي، التحلل) هتتحط هنا في نفس المكان لما تخلص وتراجع.</p>';
+}
+
+document.getElementById('tab-sim').onclick = () => {
+  state.mode = 'sim';
+  document.getElementById('tab-sim').classList.add('is-on');
+  document.getElementById('tab-video').classList.remove('is-on');
+  simEl.hidden = false; videoEl.hidden = true;
+};
+document.getElementById('tab-video').onclick = () => {
+  state.mode = 'video';
+  document.getElementById('tab-video').classList.add('is-on');
+  document.getElementById('tab-sim').classList.remove('is-on');
+  simEl.hidden = true; videoEl.hidden = false;
+};
+
+document.getElementById('tips').innerHTML = TIPS.map((t, k) =>
+  '<li><span class="num">' + ar(k + 1) + '</span><div><strong>' + t[0] + '</strong><span>' + t[1] + '</span></div></li>').join('');
+document.getElementById('sources').innerHTML = SOURCES.map((t, k) =>
+  '<li><span class="num">' + ar(k + 1) + '</span><div><strong>' + t[0] + '</strong><span>' + t[1] + '</span></div></li>').join('');
+
+renderSim();
+renderVideo();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('app-sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
